@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .input-style {
+      padding: 10px 15px;
+      border: 1px solid gray;
+    }
+
+    .button {
+      background-color: green;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+    }
+
+    .err-msg {
+      color: red;
+    }
+  </style>
+  <body>
+    <input class="input-style js-input" type="text" />
+    <button onclick="checkLessThanZero()" class="button">Calculate</button>
+    <p class="err-msg js-error"></p>
+    <script>
+      function checkLessThanZero() {
+        const inputElement = document.querySelector(".js-input");
+        const checkValue = Number(inputElement.value);
+        const errorMessage = document.querySelector(".js-error");
+
+        if (inputElement.value < 0) {
+          errorMessage.innerHTML = "Error: cost cannot be less than $0";
+        }
+      }
+    </script>
+  </body>
+</html>

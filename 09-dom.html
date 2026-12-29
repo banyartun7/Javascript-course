@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM</title>
+  </head>
+  <body>
+    <button>hello</button>
+    <button class="js-button">Second button</button>
+    <button>9a</button>
+    <button class="second">9b</button>
+    <button onclick="action('heads')">heads</button>
+    <button onclick="action('tails')">tails</button>
+    <p class="result"></p>
+
+    <input class="input-box" onkeydown="handleInput(event)" type="text" />
+    <button onclick="submitButton()">Submit</button>
+    <p class="show-name"></p>
+    <script>
+      // console.log(document.querySelector("button").innerHTML);
+      // document.querySelector("button").innerHTML = "Button Changed";
+      // const buttonElement = document.querySelector(".js-button");
+      // console.log(buttonElement);
+      //document.querySelector(".result").innerHTML = "h";
+      function action(clickValue) {
+        document.querySelector(".result").innerHTML =
+          `You chose: ${clickValue}`;
+      }
+
+      function handleInput(event) {
+        if (event.key === "Enter") {
+          submitButton();
+        }
+      }
+
+      function submitButton() {
+        const inputElement = document.querySelector(".input-box");
+        document.querySelector(".show-name").innerHTML =
+          `Your name is: ${inputElement.value}`;
+      }
+
+      // document.querySelector(".second").innerHTML = "9b done";
+      // console.log(document.querySelector("button"));
+      /*
+      console.log(document.title);
+      document.title = "Changed";
+
+      console.log(document.body);
+      console.log(typeof document.body);
+
+      console.log(document.body.innerHTML);
+      document.body.innerHTML = "<button>hi</button>";
+      
+      /*
+      document.body.innerHTML = "hello";
+      document.title = "Good Job";
+    */
+    </script>
+  </body>
+</html>
